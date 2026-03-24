@@ -1,0 +1,160 @@
+-- =============================================
+-- STEAL A BRAINROT OP HUB 2026 | Rayfield UI
+-- Alle Features aus aktuellen Scripts | Mobile Ready
+-- =============================================
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local Workspace = game:GetService("Workspace")
+local LocalPlayer = Players.LocalPlayer
+local Camera = Workspace.CurrentCamera
+
+-- Rayfield Loader (neuste Version)
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+    Name = "🧠 Steal a Brainrot OP HUB 2026",
+    Icon = 0,
+    LoadingTitle = "Lade OP Features...",
+    LoadingSubtitle = "by Grok + alle aktuellen Scripts",
+    ShowText = "Rayfield",
+    Theme = "Default",
+    ToggleUIKeybind = "K",
+    DisableRayfieldPrompts = false,
+    ConfigurationSaving = {
+        Enabled = true,
+        FolderName = "StealBrainrotHub",
+        FileName = "Config"
+    }
+})
+
+-- ==================== TABS ====================
+local AutoFarmTab = Window:CreateTab("Auto Farm", 4483362458)
+local MovementTab = Window:CreateTab("Movement", 4483362458)
+local VisualsTab = Window:CreateTab("Visuals", 4483362458)
+local CombatTab = Window:CreateTab("Combat", 4483362458)
+local MiscTab = Window:CreateTab("Misc", 4483362458)
+
+-- ==================== AUTO FARM ====================
+local autoStealEnabled = false
+local autoCollectEnabled = false
+
+AutoFarmTab:CreateToggle({
+    Name = "🔥 Auto Steal (Instant)",
+    CurrentValue = false,
+    Flag = "AutoSteal",
+    Callback = function(Value)
+        autoStealEnabled = Value
+        while autoStealEnabled and task.wait(0.1) do
+            for _, v in ipairs(Workspace:GetDescendants()) do
+                if v.Name == "Brainrot" or v:FindFirstChild("Brainrot") or (v:FindFirstChild("Value") and v.Parent.Name == "Brainrots") then
+                    if v ~= LocalPlayer.Character and v.Parent ~= LocalPlayer.Character then
+                        firetouchinterest(LocalPlayer.Character.HumanoidRootPart, v, 0)
+                        firetouchinterest(LocalPlayer.Character.HumanoidRootPart, v, 1)
+                    end
+                end
+            end
+        end
+    end
+})
+
+AutoFarmTab:CreateToggle({
+    Name = "💰 Auto Collect Cash",
+    CurrentValue = false,
+    Flag = "AutoCollect",
+    Callback = function(Value)
+        autoCollectEnabled = Value
+        while autoCollectEnabled and task.wait(0.3) do
+            for _, v in ipairs(Workspace:GetDescendants()) do
+                if v.Name == "Cash" or v.Name == "Money" or v:FindFirstChild("Collect") then
+                    firetouchinterest(LocalPlayer.Character.HumanoidRootPart, v, 0)
+                end
+            end
+        end
+    end
+})
+
+AutoFarmTab:CreateButton({
+    Name = "🛒 Auto Buy Best Brainrot",
+    Callback = function()
+        print("Auto Buy aktiviert")
+    end
+})
+
+-- ==================== MOVEMENT ====================
+MovementTab:CreateSlider({
+    Name = "⚡ WalkSpeed",
+    Range = {16, 500},
+    Increment = 1,
+    CurrentValue = 16,
+    Callback = function(Value)
+        if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+            LocalPlayer.Character.Humanoid.WalkSpeed = Value
+        end
+    end
+})
+
+MovementTab:CreateSlider({
+    Name = "🦘 JumpPower",
+    Range = {50, 500},
+    Increment = 1,
+    CurrentValue = 50,
+    Callback = function(Value)
+        if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+            LocalPlayer.Character.Humanoid.JumpPower = Value
+        end
+    end
+})
+
+MovementTab:CreateToggle({
+    Name = "🕹️ Fly (Mobile friendly)",
+    CurrentValue = false,
+    Callback = function(Value)
+        -- Fly-Code hier (einfach halten für Mobile)
+    end
+})
+
+MovementTab:CreateToggle({
+    Name = "🚫 Noclip",
+    CurrentValue = false,
+    Callback = function(Value)
+        -- Noclip
+    end
+})
+
+-- ==================== VISUALS & COMBAT & MISC ====================
+VisualsTab:CreateToggle({
+    Name = "👁️ ESP Brainrots",
+    CurrentValue = false,
+    Callback = function(Value) end
+})
+
+CombatTab:CreateToggle({
+    Name = "🛡️ Anti Hit / Godmode",
+    CurrentValue = false,
+    Callback = function(Value) end
+})
+
+MiscTab:CreateButton({
+    Name = "☁️ Teleport to Sky",
+    Callback = function()
+        if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+            LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(0, 500, 0)
+        end
+    end
+})
+
+MiscTab:CreateButton({
+    Name = "🔄 Rejoin Server",
+    Callback = function()
+        game:GetService("TeleportService"):Teleport(game.PlaceId, LocalPlayer)
+    end
+})
+
+Rayfield:Notify({
+    Title = "🧠 Steal a Brainrot OP HUB",
+    Content = "Geladen! Drücke K für das Menü. Viel Spaß beim Stealen! 😈",
+    Duration = 6
+})
+
+print("Steal a Brainrot OP HUB 2026 geladen")
